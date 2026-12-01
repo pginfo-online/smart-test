@@ -3,6 +3,8 @@ import { z } from "zod";
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   MONGODB_URI: z.string().min(1),
+  MONGODB_DNS_SERVERS: z.string().optional().transform((value) =>
+    value?.split(",").map((server) => server.trim()).filter(Boolean)),
   JWT_SECRET: z.string().min(32),
   JWT_EXPIRES_IN: z.string().regex(/^[1-9]\d{0,4}[smhd]$/).default("7d"),
   CLOUDINARY_CLOUD_NAME: z.string().min(1),
